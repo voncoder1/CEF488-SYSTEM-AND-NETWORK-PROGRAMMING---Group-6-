@@ -1,0 +1,21 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -O2
+
+# Default target
+all: master worker test_local
+
+# Master program
+master: master.c mandelbrot.c protocol.c
+    $(CC) $(CFLAGS) -o master master.c mandelbrot.c protocol.c
+
+# Worker program
+worker: worker.c mandelbrot.c protocol.c
+    $(CC) $(CFLAGS) -o worker worker.c mandelbrot.c protocol.c
+
+# Local test program (optional, for verifying Mandelbrot library)
+test_local: test_local.c mandelbrot.c
+    $(CC) $(CFLAGS) -o test_local test_local.c mandelbrot.c
+
+# Clean up build artifacts
+clean:
+    rm -f master worker test_local *.o *.ppm
